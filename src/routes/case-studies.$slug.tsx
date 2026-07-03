@@ -103,7 +103,7 @@ function CaseStudyPage() {
         <section className="mt-12">
           <h2 className="font-serif text-2xl text-primary">Key Takeaways</h2>
           <ul className="mt-4 space-y-2 text-foreground/85">
-            {entry.keyTakeaways.map((t) => (
+            {entry.keyTakeaways.map((t: string) => (
               <li key={t} className="flex items-start gap-2">
                 <span className="mt-2 w-1.5 h-1.5 rounded-full bg-primary shrink-0" />
                 <span>{t}</span>
