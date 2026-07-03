@@ -87,7 +87,7 @@ function CaseStudyPage() {
         <div className="mt-10 rounded-2xl border border-border bg-card p-6">
           <p className="text-xs uppercase tracking-[0.18em] text-secondary mb-2 font-medium">Services provided</p>
           <div className="flex flex-wrap gap-2">
-            {entry.servicesProvided.map((s) => (
+            {entry.servicesProvided.map((s: string) => (
               <span key={s} className="rounded-full border border-border px-3 py-1 text-xs text-foreground/80">
                 {s}
               </span>
