@@ -1,5 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import type {} from "@tanstack/react-start";
+import { publishedInsights } from "@/content/insights/_registry";
+import { publishedCaseStudies } from "@/content/case-studies/_registry";
 
 const BASE_URL = "";
 
@@ -11,9 +13,12 @@ export const Route = createFileRoute("/sitemap.xml")({
           { path: "/", priority: "1.0" },
           { path: "/services", priority: "0.9" },
           { path: "/experience", priority: "0.8" },
+          { path: "/case-studies", priority: "0.8" },
           { path: "/insights", priority: "0.7" },
           { path: "/about", priority: "0.8" },
           { path: "/contact", priority: "0.8" },
+          ...publishedInsights.map((e) => ({ path: `/insights/${e.slug}`, priority: "0.6" })),
+          ...publishedCaseStudies.map((e) => ({ path: `/case-studies/${e.slug}`, priority: "0.7" })),
         ];
 
         const urls = entries.map((e) =>
