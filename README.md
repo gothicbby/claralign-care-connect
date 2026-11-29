@@ -13,15 +13,58 @@ deploy changes.
 
 ## Table of contents
 
-1. [Project structure](#project-structure)
-2. [Editing existing pages](#editing-existing-pages)
-3. [Adding an Insights article](#adding-an-insights-article)
-4. [Adding a Case Study](#adding-a-case-study)
-5. [Adding images](#adding-images)
-6. [Files you generally should not edit](#files-you-generally-should-not-edit)
-7. [Deploying changes (GitHub + Cloudflare Pages)](#deploying-changes-github--cloudflare-pages)
-8. [Local development](#local-development)
-9. [Tips for non-developers](#tips-for-non-developers)
+1. [Temporary closure and restoration](#temporary-closure-and-restoration)
+2. [Project structure](#project-structure)
+3. [Editing existing pages](#editing-existing-pages)
+4. [Adding an Insights article](#adding-an-insights-article)
+5. [Adding a Case Study](#adding-a-case-study)
+6. [Adding images](#adding-images)
+7. [Files you generally should not edit](#files-you-generally-should-not-edit)
+8. [Deploying changes (GitHub + Cloudflare Pages)](#deploying-changes-github--cloudflare-pages)
+9. [Local development](#local-development)
+10. [Tips for non-developers](#tips-for-non-developers)
+
+---
+
+## Temporary closure and restoration
+
+The site has a single maintenance mode switch in
+`src/config/maintenance.ts`. While `MAINTENANCE_MODE` is `true`, every
+public page URL displays the temporary closure page instead of the original
+page. The original pages, content, components, assets, and deployment
+configuration remain in place.
+
+### Restore the complete original website
+
+1. On the `main` branch, open `src/config/maintenance.ts`.
+2. Change this line:
+
+   ```ts
+   export const MAINTENANCE_MODE = true;
+   ```
+
+   to:
+
+   ```ts
+   export const MAINTENANCE_MODE = false;
+   ```
+
+3. Commit and push only that setting change:
+
+   ```bash
+   git add src/config/maintenance.ts
+   git commit -m "Restore Claralign website"
+   git push origin main
+   ```
+
+4. Cloudflare Pages will rebuild and deploy `main` automatically. Once the
+   deployment finishes, all original pages and direct links will work again.
+
+No other edits are required. Do not delete the closure page or its
+configuration file; leaving them in place allows the same switch to be used
+again later. To close the site again, change the setting back to `true` and
+push `main`. The `backup-before-closure` branch is independent and does not
+need to be changed for either action.
 
 ---
 

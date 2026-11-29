@@ -6,13 +6,18 @@ import {
   useRouter,
   HeadContent,
   Scripts,
+  type ErrorComponentProps,
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { MaintenancePage } from "@/components/site/MaintenancePage";
+import { MAINTENANCE_MODE } from "@/config/maintenance";
 
 function NotFoundComponent() {
+  if (MAINTENANCE_MODE) return <MaintenancePage />;
+
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
@@ -34,12 +39,14 @@ function NotFoundComponent() {
   );
 }
 
-function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
+function ErrorComponent({ error, reset }: ErrorComponentProps) {
   console.error(error);
   const router = useRouter();
   useEffect(() => {
     reportLovableError(error, { boundary: "tanstack_root_error_component" });
   }, [error]);
+
+  if (MAINTENANCE_MODE) return <MaintenancePage />;
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
@@ -80,6 +87,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { title: "Claralign — Aligning Technology with Better Care" },
       { name: "description", content: "Behavioral health technology and operations consulting. EHR implementation, workflow design, compliance, and analytics." },
       { name: "author", content: "Claralign" },
+      { name: "robots", content: MAINTENANCE_MODE ? "noindex, nofollow" : "index, follow" },
       { property: "og:title", content: "Claralign — Aligning Technology with Better Care" },
       { property: "og:description", content: "Behavioral health technology and operations consulting. EHR implementation, workflow design, compliance, and analytics." },
       { property: "og:type", content: "website" },
@@ -125,8 +133,8 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <Outlet />
+      {/* The maintenance switch temporarily replaces every page without removing any route. */}
+      {MAINTENANCE_MODE ? <MaintenancePage /> : <Outlet />}
     </QueryClientProvider>
   );
 }
