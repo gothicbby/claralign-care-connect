@@ -74,6 +74,20 @@
   --ring: #002B66;
 }
 
+/* Holding-page-only palette; the preserved consulting site keeps its tokens. */
+.claralign-holding {
+  --background: #00012d;
+  --foreground: #fefcf9;
+  --primary: #00d4c5;
+  --muted-foreground: #b8c5d7;
+  letter-spacing: 0;
+}
+
+.claralign-holding h1 {
+  letter-spacing: 0;
+  text-wrap: balance;
+}
+
 @layer base {
   * { border-color: var(--color-border); }
   html { -webkit-font-smoothing: antialiased; }

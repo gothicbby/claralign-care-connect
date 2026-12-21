@@ -12,7 +12,7 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
-import { MaintenancePage } from "@/components/site/MaintenancePage";
+import { MaintenanceHead, MaintenancePage } from "@/components/site/MaintenancePage";
 import { MAINTENANCE_MODE } from "@/config/maintenance";
 
 function NotFoundComponent() {
@@ -94,11 +94,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "Claralign — Aligning Technology with Better Care" },
       { name: "twitter:description", content: "Behavioral health technology and operations consulting. EHR implementation, workflow design, compliance, and analytics." },
-      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/306bd648-8ced-4136-807f-5a5cc7755217/id-preview-d83f55c7--4382d396-fa1f-4477-a5b0-a982348ac795.lovable.app-1782216755089.png" },
-      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/306bd648-8ced-4136-807f-5a5cc7755217/id-preview-d83f55c7--4382d396-fa1f-4477-a5b0-a982348ac795.lovable.app-1782216755089.png" },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
+      ...(MAINTENANCE_MODE ? [{ rel: "icon", type: "image/png", href: "/favicon.png" }] : []),
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
@@ -118,7 +117,7 @@ function RootShell({ children }: { children: ReactNode }) {
   return (
     <html lang="en">
       <head>
-        <HeadContent />
+        {MAINTENANCE_MODE ? <MaintenanceHead stylesheet={appCss} /> : <HeadContent />}
       </head>
       <body>
         {children}

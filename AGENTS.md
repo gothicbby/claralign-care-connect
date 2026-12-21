@@ -8,3 +8,5 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+- Keep holding-page colors scoped to `.claralign-holding` and its metadata in the maintenance-only head; disabling the central switch must restore the consulting pages without rewriting their content or branding.
