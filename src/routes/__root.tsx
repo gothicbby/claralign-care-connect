@@ -94,6 +94,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "Claralign — Aligning Technology with Better Care" },
       { name: "twitter:description", content: "Behavioral health technology and operations consulting. EHR implementation, workflow design, compliance, and analytics." },
+      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/306bd648-8ced-4136-807f-5a5cc7755217/id-preview-d83f55c7--4382d396-fa1f-4477-a5b0-a982348ac795.lovable.app-1782216755089.png" },
+      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/306bd648-8ced-4136-807f-5a5cc7755217/id-preview-d83f55c7--4382d396-fa1f-4477-a5b0-a982348ac795.lovable.app-1782216755089.png" },
     ],
     links: [
       { rel: "stylesheet", href: appCss },

@@ -1,5 +1,5 @@
 import { ArrowUpRight, Instagram } from "lucide-react";
-import emblem from "@/assets/claralign-emblem.png.asset.json";
+import emblemUrl from "@/assets/claralign-emblem.png";
 
 const title = "Claralign — Clarity for what’s next.";
 const description = "Practical ideas, tools, and resources to make work and everyday life a little simpler.";
@@ -34,7 +34,7 @@ export function MaintenancePage() {
       <div className="flex flex-1 items-center justify-center py-8 sm:py-12">
         <div className="w-full max-w-2xl text-center">
           <img
-            src={emblem.url}
+            src={emblemUrl}
             alt="Claralign C emblem"
             width={1254}
             height={1254}
