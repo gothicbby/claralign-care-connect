@@ -1,5 +1,11 @@
 # Holding page refresh
 
+# Storefront draft
+
+- [x] Add AJ's storefront, scoped styles, and local Focus Budget calculator.
+- [x] Add the reversible storefront switch, storefront metadata, and homepage-only maintenance sitemap.
+- [x] Verify unit tests, production build, direct routes, desktop/mobile preview, and plan download.
+
 - [x] Use the exact supplied emblem, new copy, and Instagram link only on the holding page.
 - [x] Isolate holding-page colors and metadata; preserve the maintenance switch and consulting site.
 - [x] Verify direct routes, desktop/mobile layout, metadata, and build diagnostics.

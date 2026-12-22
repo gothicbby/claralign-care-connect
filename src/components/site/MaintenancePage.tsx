@@ -1,34 +1,44 @@
 import { ArrowUpRight, Instagram } from "lucide-react";
 import emblemUrl from "@/assets/claralign-emblem.png";
+import { STOREFRONT_MODE } from "@/config/maintenance";
+import { Storefront } from "./Storefront";
+import storefrontCss from "./storefront.css?url";
 
 const title = "Claralign — Clarity for what’s next.";
 const description = "Practical ideas, tools, and resources to make work and everyday life a little simpler.";
 
 // Replace route-specific consulting metadata only while maintenance is enabled.
 export function MaintenanceHead({ stylesheet }: { stylesheet: string }) {
+  const pageTitle = STOREFRONT_MODE ? "Claralign — Free Focus Budget & Digital Tools" : title;
+  const pageDescription = STOREFRONT_MODE ? "Find your focus with Claralign’s free Focus Budget calculator. Plan your available time, prioritize tasks, and explore thoughtfully designed digital tools." : description;
   return (
     <>
       <meta charSet="utf-8" />
       <meta name="viewport" content="width=device-width, initial-scale=1" />
-      <title>{title}</title>
-      <meta name="description" content={description} />
-      <meta name="robots" content="noindex, nofollow" />
-      <meta property="og:title" content={title} />
-      <meta property="og:description" content={description} />
+      <title>{pageTitle}</title>
+      <meta name="description" content={pageDescription} />
+      <meta name="robots" content={STOREFRONT_MODE ? "index, follow" : "noindex, nofollow"} />
+      {STOREFRONT_MODE && <link rel="canonical" href="https://claralign.com/" />}
+      {STOREFRONT_MODE && <meta property="og:url" content="https://claralign.com/" />}
+      <meta property="og:title" content={pageTitle} />
+      <meta property="og:description" content={pageDescription} />
       <meta property="og:type" content="website" />
       <meta name="twitter:card" content="summary_large_image" />
-      <meta name="twitter:title" content={title} />
-      <meta name="twitter:description" content={description} />
+      <meta name="twitter:title" content={pageTitle} />
+      <meta name="twitter:description" content={pageDescription} />
       <link rel="icon" type="image/png" href="/favicon.png" />
       <link rel="stylesheet" href={stylesheet} />
+      {STOREFRONT_MODE && <link rel="stylesheet" href={storefrontCss} />}
       <link rel="preconnect" href="https://fonts.googleapis.com" />
       <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&display=swap" />
+      <link rel="stylesheet" href={STOREFRONT_MODE ? "https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Raleway:wght@700&display=swap" : "https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&display=swap"} />
     </>
   );
 }
 
 export function MaintenancePage() {
+  if (STOREFRONT_MODE) return <Storefront />;
+
   return (
     <main className="claralign-holding flex min-h-svh flex-col bg-background px-6 py-8 text-foreground sm:px-8 sm:py-10">
       <div className="flex flex-1 items-center justify-center py-8 sm:py-12">

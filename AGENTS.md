@@ -10,3 +10,4 @@
 <!-- LOVABLE:END -->
 
 - Keep holding-page colors scoped to `.claralign-holding` and its metadata in the maintenance-only head; disabling the central switch must restore the consulting pages without rewriting their content or branding.
+- Keep the storefront behind `STOREFRONT_MODE` inside maintenance mode, with styles and metadata scoped to that view, so the holding page and consulting site remain independently restorable.
