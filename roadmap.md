@@ -16,3 +16,9 @@
 - [x] Bundle the exact uploaded PNG locally and verify the production artifact and page references.
 
 Deployment observations (configuration unchanged): the image uses a root-relative asset URL, suitable for a custom domain or root Pages site, not an unconfigured repository subpath. The existing `dist/client` Pages artifact has no `index.html`; it does not by itself include the app's SSR runtime.
+# Browser-first Desk FAQ and release staging
+
+- [x] Add browser-first Desk FAQ and matching storefront-only search metadata.
+- [x] Verify storefront in desktop/mobile browser and existing tests (6 passed); check metadata, direct routes, calculation and actual download.
+- [ ] Dodo test purchase and authenticated access: blocked on test credentials, approved persistent account storage, private Desk content and test hosting.
+- [x] Document exact setup and release gates; keep sales unavailable.

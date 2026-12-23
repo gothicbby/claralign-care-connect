@@ -334,3 +334,73 @@ If the build fails, the error message will point to the file and line.
 
 If you need to update brand elements globally, edit `src/styles.css` and
 the relevant component under `src/components/site/`.
+
+
+## Storefront Desk release gates (draft only)
+
+`MAINTENANCE_MODE = true` and `STOREFRONT_MODE = true` keep the storefront
+active. Set only `STOREFRONT_MODE = false` to restore the preserved holding
+page; set `MAINTENANCE_MODE = false` to restore the consulting website.
+No deployment configuration was changed for this work.
+
+The storefront FAQ and its FAQPage search data share
+`src/components/site/storefrontFaq.ts`. Search metadata is scoped to the
+storefront maintenance head. There is no price, Offer, or claim of an
+available Desk product. Search engines decide whether to display FAQ results.
+
+### Dodo staging status: blocked, not connected
+
+No checkout, payment endpoint, account system, entitlement store or private
+Desk workspace has been added. There are no Dodo credentials configured.
+Do not treat a success URL, email alone, local storage or a test fixture as
+proof of purchase. Do not place paid Desk files in the public repository.
+
+Official references:
+- https://docs.dodopayments.com/miscellaneous/test-mode-vs-live-mode
+- https://docs.dodopayments.com/developer-resources/webhooks
+- https://docs.dodopayments.com/developer-resources/webhooks/intents/webhook-events-guide
+
+Dodo documents separate test/live keys, products and webhooks; test payments
+and refunds are simulated. Webhooks follow Standard Webhooks signature
+verification. No transaction, simulated or real, was attempted here.
+
+### Exact remaining setup before a test-access implementation
+
+1. Confirm permission for persistent account/entitlement storage (the current
+   project restriction disallows database changes), an authentication method,
+   whether profiles are needed, and approved hosting without added charges.
+   Do not enable a paid service, Cloud or an upgrade without this approval.
+2. Supply a Dodo test account and test Desk product ID. Store its test API key
+   and webhook signing secret in Project Settings → Secrets, never in chat
+   or the repository. These credentials are not configured or used yet.
+3. Implement a server-only, test-environment checkout tied to the authenticated
+   account and expected product. Deploy an HTTPS signed-event receiver to an
+   approved test origin before registering it in Dodo. Verify raw-body
+   signatures, timestamp tolerance and durable event deduplication. Validate
+   the product, environment and account binding; use the verified API to
+   reconcile the current purchase state, including delayed/out-of-order events.
+4. Store entitlements durably by account and payment ID. Every private page
+   and operation must check sign-in and current entitlement server-side.
+   No private content in public bundles, public assets or cached responses.
+5. Handle successful refunds, revocations and disputes according to an
+   owner-approved policy. Existing sessions must lose access immediately;
+   stale success/replayed events must not restore a revoked payment. Re-access
+   requires a valid new purchase or verified reinstatement, not re-login alone.
+6. Supply the actual private browser Desk experience; the storefront image
+   is only illustrative. Publish neither paid files nor unfinished access UI.
+
+### Required release evidence — all gates currently unmet
+
+- A real Dodo **test-mode** purchase grants only the intended signed-in account.
+- Unsigned/tampered/replayed events and wrong products/environments cannot grant access.
+- Cancelled, failed or pending payments cannot grant access.
+- Cross-account access and direct private URLs/operations are denied.
+- A simulated refund/revocation removes access from an already open session.
+- Delayed success events cannot undo revocation; reconciliation agrees with Dodo.
+- Logout/login and another browser restore only a still-valid entitlement.
+- Approved reinstatement/new purchase restores access without cross-account leakage.
+- Private content is absent from public output and responses are not publicly cached.
+- Actual Desk functionality, privacy/support/refund terms and owner release approval.
+
+Paid sales remain unavailable. Passing storefront tests is not evidence of
+purchase-to-account access. No publication, DNS change or deployment was performed.
